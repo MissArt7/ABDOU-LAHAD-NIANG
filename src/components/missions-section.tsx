@@ -3,11 +3,20 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { CV_DATA } from "@/data/cv";
+import type { DbMission } from "@/lib/queries/portfolio";
 
-export function MissionsSection() {
+export function MissionsSection({
+  missions: propMissions,
+}: {
+  missions?: DbMission[];
+}) {
   const [index, setIndex] = useState(0);
-  const missions = CV_DATA.missionsIndustrielles;
-  const active = missions[index];
+  const missions =
+    propMissions && propMissions.length > 0
+      ? propMissions
+      : CV_DATA.missionsIndustrielles;
+  const safeIndex = index < missions.length ? index : 0;
+  const active = missions[safeIndex];
 
   const prev = () => setIndex((i) => (i === 0 ? missions.length - 1 : i - 1));
   const next = () => setIndex((i) => (i === missions.length - 1 ? 0 : i + 1));

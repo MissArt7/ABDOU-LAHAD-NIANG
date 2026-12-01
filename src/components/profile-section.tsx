@@ -1,7 +1,31 @@
-import { GraduationCap, Globe, Cpu, MapPin, Phone, Mail } from "lucide-react";
+import Image from "next/image";
+import { GraduationCap, Globe, Cpu, MapPin, Phone, Mail, Download } from "lucide-react";
 import { CV_DATA } from "@/data/cv";
+import type { DbCompetence, DbFormation, DbProfil } from "@/lib/queries/portfolio";
 
-export function ProfileSection() {
+export function ProfileSection({
+  profil,
+  formations,
+  competences,
+}: {
+  profil?: DbProfil;
+  formations?: DbFormation[];
+  competences?: DbCompetence[];
+}) {
+  const p = profil ?? {
+    nom: CV_DATA.identite.nom,
+    titre: CV_DATA.identite.titre,
+    bio: CV_DATA.identite.bio,
+    telephone: CV_DATA.identite.telephone,
+    email: CV_DATA.identite.email,
+    localisation: CV_DATA.identite.localisation,
+    photo_url: null,
+    cv_url: null,
+  };
+  const formationList =
+    formations && formations.length > 0 ? formations : CV_DATA.formations;
+  const competenceList =
+    competences && competences.length > 0 ? competences : CV_DATA.competences;
   return (
     <section
       id="profil"
@@ -22,7 +46,7 @@ export function ProfileSection() {
             <span className="text-[#1D4E89]">engagement technique</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#0F172A]/70 sm:text-base">
-            {CV_DATA.identite.bio}
+            {p.bio}
           </p>
         </div>
 
@@ -32,32 +56,56 @@ export function ProfileSection() {
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl bg-[#F3F5F8] p-7">
               <div className="mb-5 flex items-center justify-between">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-[#1D4E89] font-heading text-base font-bold text-[#F59E0B]">
-                  {CV_DATA.identite.initiales}
-                </span>
+                {p.photo_url ? (
+                  <div className="relative size-16 overflow-hidden rounded-2xl border border-[#1D4E89]/20">
+                    <Image
+                      src={p.photo_url}
+                      alt={p.nom}
+                      fill
+                      className="object-cover"
+                      sizes="64px"
+                    />
+                  </div>
+                ) : (
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#1D4E89] font-heading text-base font-bold text-[#F59E0B]">
+                    {CV_DATA.identite.initiales}
+                  </span>
+                )}
                 <span className="rounded-full bg-[#1D4E89] px-3.5 py-1 text-xs font-semibold text-white">
-                  {CV_DATA.identite.titre}
+                  {p.titre}
                 </span>
               </div>
 
               <h3 className="font-heading text-2xl font-semibold text-[#0F172A]">
-                {CV_DATA.identite.nom}
+                {p.nom}
               </h3>
 
               <div className="mt-5 space-y-2.5 text-sm text-[#0F172A]/80">
                 <p className="flex items-center gap-2.5">
                   <MapPin className="size-4 text-[#1D4E89]" />
-                  {CV_DATA.identite.localisation}
+                  {p.localisation}
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Phone className="size-4 text-[#1D4E89]" />
-                  {CV_DATA.identite.telephone}
+                  {p.telephone}
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Mail className="size-4 text-[#1D4E89]" />
-                  {CV_DATA.identite.email}
+                  {p.email}
                 </p>
               </div>
+
+              {p.cv_url && (
+                <a
+                  href={p.cv_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-[#1D4E89] px-5 text-xs font-semibold text-white hover:bg-[#0B1220]"
+                >
+                  <Download className="size-3.5" />
+                  Télécharger le CV (PDF)
+                </a>
+              )}
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -108,7 +156,7 @@ export function ProfileSection() {
                 Éducation &amp; Certifications
               </div>
               <div className="space-y-3">
-                {CV_DATA.formations.map((f) => (
+                {formationList.map((f) => (
                   <div
                     key={`${f.periode}-${f.diplome}`}
                     className="flex flex-col justify-between gap-2 rounded-2xl border border-[#0F172A]/10 bg-white p-5 sm:flex-row sm:items-center"
@@ -135,7 +183,7 @@ export function ProfileSection() {
                 Compétences &amp; Outils maîtrisés
               </p>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {CV_DATA.competences.map((comp) => (
+                {competenceList.map((comp) => (
                   <div
                     key={comp.nom}
                     className="rounded-xl bg-[#F3F5F8] p-4 transition-colors hover:bg-[#E4ECF5]"

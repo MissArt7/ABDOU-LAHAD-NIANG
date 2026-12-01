@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
 import { CV_DATA } from "@/data/cv";
+import type { DbExperience } from "@/lib/queries/portfolio";
 
 const PULL_QUOTES = [
   "Conception 3D, suivi terrain SOCOCIM et pilotage de maintenance au sein d'EMI.",
@@ -10,9 +11,15 @@ const PULL_QUOTES = [
   "Rigueur en maintenance préventive, alignement moteurs et câblage pneumatique.",
 ];
 
-export function StandardsSection() {
+export function StandardsSection({
+  experiences,
+}: {
+  experiences?: DbExperience[];
+}) {
+  const list = experiences && experiences.length > 0 ? experiences : CV_DATA.experiences;
   const [activeIndex, setActiveIndex] = useState(0);
-  const current = CV_DATA.experiences[activeIndex];
+  const safeIndex = activeIndex < list.length ? activeIndex : 0;
+  const current = list[safeIndex];
 
   return (
     <section
@@ -40,8 +47,8 @@ export function StandardsSection() {
             role="tablist"
             aria-label="Sélectionner une expérience"
           >
-            {CV_DATA.experiences.map((exp, idx) => {
-              const active = idx === activeIndex;
+            {list.map((exp, idx) => {
+              const active = idx === safeIndex;
               return (
                 <button
                   key={exp.organisation}
@@ -98,16 +105,16 @@ export function StandardsSection() {
 
           <div className="flex flex-col justify-between gap-6 lg:col-span-5 lg:pt-4">
             <p className="font-heading text-2xl leading-[1.2] font-semibold tracking-tight text-[#0F172A] sm:text-3xl">
-              « {PULL_QUOTES[activeIndex]} »
+              « {PULL_QUOTES[safeIndex] ?? current.poste} »
             </p>
             <div className="flex flex-wrap gap-2">
-              {CV_DATA.experiences.map((exp, idx) => (
+              {list.map((exp, idx) => (
                 <button
-                  key={exp.sigle}
+                  key={`${exp.sigle}-${idx}`}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                    idx === activeIndex
+                    idx === safeIndex
                       ? "bg-[#0F172A] text-[#F59E0B]"
                       : "bg-white/75 text-[#0F172A] hover:bg-white"
                   }`}
