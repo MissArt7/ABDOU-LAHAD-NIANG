@@ -1,7 +1,9 @@
 import { Header } from "@/components/header";
-import { HeroBadge } from "@/components/hero-badge";
-import { WorkSection } from "@/components/work-section";
-import { AboutSection } from "@/components/about-section";
+import { HeroSection } from "@/components/hero-section";
+import { PillarsSection } from "@/components/pillars-section";
+import { StandardsSection } from "@/components/standards-section";
+import { MissionsSection } from "@/components/missions-section";
+import { ProfileSection } from "@/components/profile-section";
 import { ContactFooter } from "@/components/contact-footer";
 
 export default function HomePage() {
@@ -9,9 +11,11 @@ export default function HomePage() {
     <>
       <Header />
       <main>
-        <HeroBadge />
-        <WorkSection />
-        <AboutSection />
+        <HeroSection />
+        <PillarsSection />
+        <StandardsSection />
+        <MissionsSection />
+        <ProfileSection />
       </main>
       <ContactFooter />
     </>
