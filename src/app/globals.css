@@ -16,13 +16,13 @@
 :root {
   /* Palette inspirée de renoenergie.ca adaptée à l'ingénierie industrielle */
   --background: #ffffff;
-  --foreground: #132529;
-  --stone-bg: #edede9;
-  --sage-bg: #e2efe5;
-  --forest: #115740;
-  --pine: #0d2b24;
-  --mint: #c7ecd9;
-  --lime-accent: #c9fa8e;
+  --foreground: #0F172A;
+  --stone-bg: #ECEFF3;
+  --sage-bg: #E4ECF5;
+  --forest: #1D4E89;
+  --pine: #0B1220;
+  --mint: #CFE2F7;
+  --lime-accent: #F59E0B;
 }
 
 html {

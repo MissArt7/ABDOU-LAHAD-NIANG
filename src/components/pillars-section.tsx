@@ -6,40 +6,40 @@ const PILLARS = [
     description:
       "Modélisation 3D d'équipements industriels, transporteurs à bande, trémies et plans d'exécution.",
     title: "Conception & Modélisation CAO-DAO",
-    bg: "bg-[#F4F4F3]",
-    text: "text-[#132529]",
-    muted: "text-[#132529]/70",
-    iconColor: "text-[#115740]",
+    bg: "bg-[#F3F5F8]",
+    text: "text-[#0F172A]",
+    muted: "text-[#0F172A]/70",
+    iconColor: "text-[#1D4E89]",
   },
   {
     icon: Building2,
     description:
       "Calcul et conception avancée de structures métalliques sur Tekla Structures et ROBOT Structural Analysis.",
     title: "Structures & Calcul Technique",
-    bg: "bg-[#115740]",
+    bg: "bg-[#1D4E89]",
     text: "text-white",
     muted: "text-white/80",
-    iconColor: "text-[#C9FA8E]",
+    iconColor: "text-[#F59E0B]",
   },
   {
     icon: Wrench,
     description:
       "Maintenance préventive et corrective, alignement de moteurs, contrôle d'usure des blindages.",
     title: "Maintenance & Fiabilité Industrielle",
-    bg: "bg-[#C7ECD9]",
-    text: "text-[#132529]",
-    muted: "text-[#132529]/75",
-    iconColor: "text-[#115740]",
+    bg: "bg-[#CFE2F7]",
+    text: "text-[#0F172A]",
+    muted: "text-[#0F172A]/75",
+    iconColor: "text-[#1D4E89]",
   },
   {
     icon: Cpu,
     description:
       "Systèmes automatisés, câblage hydraulique et pneumatique, interventions sur transmissions et réducteurs.",
     title: "Automatisme & Électromécanique",
-    bg: "bg-[#C9FA8E]",
-    text: "text-[#132529]",
-    muted: "text-[#132529]/75",
-    iconColor: "text-[#115740]",
+    bg: "bg-[#F59E0B]",
+    text: "text-[#0F172A]",
+    muted: "text-[#0F172A]/80",
+    iconColor: "text-[#0F172A]",
   },
 ];
 
@@ -54,12 +54,12 @@ export function PillarsSection() {
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <h2
             id="expertises-titre"
-            className="font-heading text-3xl font-semibold tracking-tight text-[#132529] sm:text-4xl"
+            className="font-heading text-3xl font-semibold tracking-tight text-[#0F172A] sm:text-4xl"
           >
             Quatre piliers au service de{" "}
-            <span className="text-[#115740]">vos installations</span>
+            <span className="text-[#1D4E89]">vos installations</span>
           </h2>
-          <p className="max-w-xs text-sm text-[#132529]/65">
+          <p className="max-w-xs text-sm text-[#0F172A]/65">
             Un profil complet combinant bureau d&apos;études 3D et intervention
             terrain.
           </p>

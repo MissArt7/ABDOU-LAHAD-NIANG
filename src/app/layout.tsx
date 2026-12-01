@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className={`${inter.variable} ${poppins.variable}`}>
-      <body className="min-h-screen bg-white text-[#132529] selection:bg-[#C9FA8E] selection:text-[#132529]">
+      <body className="min-h-screen bg-white text-[#0F172A] selection:bg-[#F59E0B] selection:text-[#0F172A]">
         {children}
       </body>
     </html>

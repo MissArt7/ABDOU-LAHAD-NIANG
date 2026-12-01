@@ -26,22 +26,22 @@ const CHAT_BUBBLES = [
   {
     text: "Besoin d'un plan 3D SolidWorks ou AutoCAD ?",
     align: "self-start",
-    style: "bg-white text-[#132529]",
+    style: "bg-white text-[#0F172A]",
   },
   {
     text: "Transporteur à bande, trémie ou structure Tekla.",
     align: "self-end",
-    style: "bg-[#C7ECD9] text-[#132529]",
+    style: "bg-[#CFE2F7] text-[#0F172A]",
   },
   {
     text: "Un suivi de chantier ou contrôle d'usure sur site ?",
     align: "self-start",
-    style: "bg-white text-[#132529]",
+    style: "bg-white text-[#0F172A]",
   },
   {
     text: "Disponible à HLM Rufisque & partout au Sénégal.",
     align: "self-end",
-    style: "bg-[#C9FA8E] text-[#132529]",
+    style: "bg-[#F59E0B] text-[#0F172A]",
   },
 ];
 
@@ -66,7 +66,7 @@ export function ContactFooter() {
         className="bg-white px-3 pt-4 pb-8 sm:px-5"
         aria-labelledby="contact-titre"
       >
-        <div className="mx-auto max-w-[1400px] rounded-3xl bg-[#115740] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
+        <div className="mx-auto max-w-[1400px] rounded-3xl bg-[#1D4E89] px-6 py-14 text-white sm:px-10 lg:px-14 lg:py-20">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <h2
@@ -74,7 +74,7 @@ export function ContactFooter() {
                 className="font-heading text-3xl leading-[1.1] font-semibold tracking-tight sm:text-5xl"
               >
                 Parlons de votre prochain{" "}
-                <span className="text-[#C9FA8E]">projet industriel.</span>
+                <span className="text-[#F59E0B]">projet industriel.</span>
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 sm:text-base">
                 Conception CAO-DAO, maintenance industrielle ou suivi de travaux
@@ -84,7 +84,7 @@ export function ContactFooter() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
                   href={`mailto:${CV_DATA.identite.email}`}
-                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#115740]"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-white px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#1D4E89]"
                 >
                   <Mail className="size-4" />
                   Envoyer un e-mail
@@ -97,7 +97,7 @@ export function ContactFooter() {
                 >
                   {copied ? (
                     <>
-                      <Check className="size-4 text-[#C9FA8E]" />
+                      <Check className="size-4 text-[#F59E0B]" />
                       Copié !
                     </>
                   ) : (
@@ -134,9 +134,9 @@ export function ContactFooter() {
           {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, i) => (
             <span
               key={`r1-${i}`}
-              className="flex items-center gap-4 font-heading text-lg font-semibold tracking-tight text-[#132529]"
+              className="flex items-center gap-4 font-heading text-lg font-semibold tracking-tight text-[#0F172A]"
             >
-              <span className="size-2.5 rounded-full bg-[#115740]" />
+              <span className="size-2.5 rounded-full bg-[#1D4E89]" />
               {item}
             </span>
           ))}
@@ -145,9 +145,9 @@ export function ContactFooter() {
           {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, i) => (
             <span
               key={`r2-${i}`}
-              className="flex items-center gap-4 font-heading text-lg font-semibold tracking-tight text-[#115740]/85"
+              className="flex items-center gap-4 font-heading text-lg font-semibold tracking-tight text-[#1D4E89]/85"
             >
-              <span className="size-2.5 rounded-full bg-[#C9FA8E]" />
+              <span className="size-2.5 rounded-full bg-[#F59E0B]" />
               {item}
             </span>
           ))}
@@ -156,7 +156,7 @@ export function ContactFooter() {
 
       {/* Footer encadré vert pin profond avec CTA lime centré */}
       <footer className="bg-white px-3 pt-4 pb-0 sm:px-5">
-        <div className="mx-auto max-w-[1400px] rounded-t-3xl bg-[#0D2B24] px-6 pt-16 pb-10 text-white sm:px-10 lg:px-14">
+        <div className="mx-auto max-w-[1400px] rounded-t-3xl bg-[#0B1220] px-6 pt-16 pb-10 text-white sm:px-10 lg:px-14">
           {/* Bandeau supérieur centré */}
           <div className="mx-auto mb-14 max-w-xl text-center">
             <h2 className="font-heading text-2xl font-semibold sm:text-3xl">
@@ -167,7 +167,7 @@ export function ContactFooter() {
                 href={CV_DATA.identite.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#C9FA8E] px-7 text-sm font-semibold text-[#132529] transition-transform hover:scale-[1.03]"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#F59E0B] px-7 text-sm font-semibold text-[#0F172A] transition-transform hover:scale-[1.03]"
               >
                 <MessageCircle className="size-4" />
                 Discuter sur WhatsApp
@@ -175,7 +175,7 @@ export function ContactFooter() {
               </a>
               <a
                 href={CV_DATA.identite.telephoneHref}
-                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#C7ECD9] px-6 text-sm font-semibold text-[#132529] transition-transform hover:scale-[1.03]"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-[#CFE2F7] px-6 text-sm font-semibold text-[#0F172A] transition-transform hover:scale-[1.03]"
               >
                 <Phone className="size-4" />
                 {CV_DATA.identite.telephone}
@@ -189,21 +189,21 @@ export function ContactFooter() {
               <p className="font-heading text-base font-bold text-white">
                 {CV_DATA.identite.nom}
               </p>
-              <p className="mt-1 text-xs text-[#C7ECD9]">
+              <p className="mt-1 text-xs text-[#CFE2F7]">
                 {CV_DATA.identite.titre} · {CV_DATA.identite.localisation}
               </p>
             </div>
             <div className="flex flex-wrap gap-5 text-xs text-white/75 sm:justify-center">
-              <a href="#expertises" className="hover:text-[#C9FA8E]">
+              <a href="#expertises" className="hover:text-[#F59E0B]">
                 Expertises
               </a>
-              <a href="#experiences" className="hover:text-[#C9FA8E]">
+              <a href="#experiences" className="hover:text-[#F59E0B]">
                 Expériences
               </a>
-              <a href="#missions" className="hover:text-[#C9FA8E]">
+              <a href="#missions" className="hover:text-[#F59E0B]">
                 Missions
               </a>
-              <a href="#profil" className="hover:text-[#C9FA8E]">
+              <a href="#profil" className="hover:text-[#F59E0B]">
                 Profil
               </a>
             </div>
@@ -216,7 +216,7 @@ export function ContactFooter() {
           <div className="mt-12 text-center">
             <p className="font-heading text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
               <span className="text-white">ABDOU LAHAD </span>
-              <span className="text-[#C7ECD9]">NIANG</span>
+              <span className="text-[#CFE2F7]">NIANG</span>
             </p>
           </div>
         </div>
